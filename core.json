@@ -1,0 +1,145 @@
+{
+ "note": "Chosen 2026-12-04. topic = title questions that tracked era-adjusted views in the main corpus (n=280) AND in a title-only holdout Neon never saw (n=365): composite Spearman 0.235 / 0.202, bottom-25% AUC 0.66 / 0.58. rules = Neon writer-rule checks; their Jev scores showed no view correlation (|rho| < 0.12), so they are convention checks, not predictors.",
+ "topic": [
+  "title_macro_civilization_or_era_scope",
+  "title_solo_person_or_small_group",
+  "title_modern_tech_building_or_contemporary",
+  "title_consumable_or_object_history"
+ ],
+ "rules": [
+  "opening_thin_repetitive_padding",
+  "opening_itemized_list_structure",
+  "opening_starts_with_definition_or_abstract_overview",
+  "opening_concrete_scene_first_90s",
+  "opening_disgust_graphic_violence_or_pest_focus",
+  "opening_fulfills_title_promise",
+  "full_low_tension_nonviolent_ending"
+ ],
+ "sign": {
+  "title_macro_civilization_or_era_scope": 1,
+  "title_solo_person_or_small_group": -1,
+  "title_modern_tech_building_or_contemporary": -1,
+  "title_consumable_or_object_history": -1,
+  "opening_thin_repetitive_padding": -1,
+  "opening_itemized_list_structure": -1,
+  "opening_starts_with_definition_or_abstract_overview": -1,
+  "opening_concrete_scene_first_90s": 1,
+  "opening_disgust_graphic_violence_or_pest_focus": -1,
+  "opening_fulfills_title_promise": 1,
+  "full_low_tension_nonviolent_ending": 1
+ },
+ "labels": {
+  "title_macro_civilization_or_era_scope": "한 시대·문명 전체 스케일",
+  "title_solo_person_or_small_group": "한 인물·소집단 전기(나쁨)",
+  "title_modern_tech_building_or_contemporary": "근현대 기술·건물·현대 주제(나쁨)",
+  "title_consumable_or_object_history": "음식·음료·사물 하나의 역사(나쁨)",
+  "opening_thin_repetitive_padding": "초반이 얇고 반복적(나쁨)",
+  "opening_itemized_list_structure": "초반이 항목 나열(나쁨)",
+  "opening_starts_with_definition_or_abstract_overview": "정의·추상 개요로 시작(나쁨)",
+  "opening_concrete_scene_first_90s": "90초 안에 구체 장면",
+  "opening_disgust_graphic_violence_or_pest_focus": "초반 혐오·잔혹 묘사(나쁨)",
+  "opening_fulfills_title_promise": "제목 약속을 초반에 이행",
+  "full_low_tension_nonviolent_ending": "끝까지 낮은 긴장·비폭력 결말"
+ },
+ "questions": {
+  "title_macro_civilization_or_era_scope": {
+   "type": "noul",
+   "instructions": "Does the title frame the subject at the scale of an entire historical era, whole civilization, empire, mythological tradition, or cross-civilizational human domain rather than a single individual, narrow daily sub-activity, single machine, or localized incident?",
+   "criteria": {
+    "true": "The title promises a broad historical period, whole civilization, empire, mythological pantheon/tradition, or wide human/planetary domain spanning many aspects of life.",
+    "false": "The title narrows the scope to one person's biography, one specific day, a single building or machine, a single food/drink/object, a localized trial/incident, or one narrow daily sub-habit."
+   },
+   "needs": "title"
+  },
+  "title_solo_person_or_small_group": {
+   "type": "noul",
+   "instructions": "Does the title restrict the topic primarily to the life or reign of a single named historical individual, a single day in one person's routine, or a small isolated group, ship, or single building?",
+   "criteria": {
+    "true": "The title centers on one named historical individual's biography/career, a single day in a routine, a single shipwreck/two-ship voyage, a small group of a few people, or one specific buried villa/library.",
+    "false": "The title centers on an entire civilization, empire, broad historical era, large population, widespread phenomenon, or multi-century mystery rather than a single person or tiny group."
+   },
+   "needs": "title"
+  },
+  "title_modern_tech_building_or_contemporary": {
+   "type": "noul",
+   "instructions": "Does the title center on post-1800 machines or modern landmarks, contemporary generations, future predictions, evolutionary pop-science, or modern political and civil-rights activism campaigns?",
+   "criteria": {
+    "true": "The title's core subject is modern vehicle/weapon/aviation engineering, a single 19th-20th century landmark building, a contemporary generation or future decade, pop-evolutionary commentary, or a modern voting/civil-rights protest movement.",
+    "false": "The title focuses on pre-modern history, ancient/medieval societies, historical mythology, or historic non-political civilian disasters and exploration frontiers."
+   },
+   "needs": "title"
+  },
+  "title_consumable_or_object_history": {
+   "type": "noul",
+   "instructions": "Does the title focus primarily on the history of a single food, drink, flavor, ingestible substance, dining custom, or standalone machine/artifact category rather than a whole society or era?",
+   "criteria": {
+    "true": "The main subject in the title is an ingestible consumable (food, beverage, spice, flavor, drug), a cafe/dining ritual, or the history of one standalone artifact or machine class.",
+    "false": "The main subject is a historical era, civilization, social group, survival struggle, place/monument, or broad historical mystery rather than a single consumable or object."
+   },
+   "needs": "title"
+  },
+  "opening_thin_repetitive_padding": {
+   "type": "noul",
+   "instructions": "Does the first 15 minutes pad its length with vague atmospheric repetition, obvious generalities, or modern banter while supplying very few specific historical facts, named places, dates, sources, or physical mechanisms?",
+   "criteria": {
+    "true": "The first 15 minutes recycle the same handful of obvious points or generic mood phrases across multiple paragraphs with sparse historical specificity or cause-and-effect detail.",
+    "false": "The first 15 minutes regularly introduce concrete historical specifics—named sites, peoples, dates, documented customs, artifacts, or distinct physical/social mechanisms."
+   },
+   "needs": "opening"
+  },
+  "opening_itemized_list_structure": {
+   "type": "noul",
+   "instructions": "Is the first 15 minutes organized as an explicit numbered catalog, ranked countdown, or rapid-fire checklist of separate loosely connected entries rather than a continuous setting, causal argument, or chronological story?",
+   "criteria": {
+    "true": "The opening steps sequentially through discrete standalone entries, numbered items, rankings, or disconnected cultural examples like a spoken listicle.",
+    "false": "Facts and scenes are woven into a continuous narrative arc, unified physical environment, or connected causal argument."
+   },
+   "needs": "opening"
+  },
+  "opening_starts_with_definition_or_abstract_overview": {
+   "type": "noul",
+   "instructions": "Immediately after any short intro, does the main body open with a dictionary definition, etymology, taxonomic list, or abstract institutional/political overview instead of a concrete scene or unfolding historical event?",
+   "criteria": {
+    "true": "The main body begins by defining a term or custom, giving word origins, listing subcategories, or summarizing abstract political/legal institutions before grounding the listener in a physical scene or story.",
+    "false": "The main body opens directly with a grounded historical scene, concrete artifact/location, or chronological unfolding event."
+   },
+   "needs": "opening"
+  },
+  "opening_concrete_scene_first_90s": {
+   "type": "noul",
+   "instructions": "Within roughly the first 90 seconds (about the first 150 to 220 words), does the script ground the listener in a concrete historical scene, dated moment, physical setting, or tangible artifact rather than staying purely abstract?",
+   "criteria": {
+    "true": "Within the opening ~200 words, the narration depicts a specific situated place, historical moment, person in action, or physical artifact/landscape that the listener can immediately visualize.",
+    "false": "The first ~200 words consist solely of housekeeping, general framing, abstract rhetorical questions, or conceptual overview, delaying the first concrete scene beyond that point."
+   },
+   "needs": "opening"
+  },
+  "opening_disgust_graphic_violence_or_pest_focus": {
+   "type": "noul",
+   "instructions": "Within the first 15 minutes, does the script dwell repeatedly on visceral disgust (sewage, bodily waste, urine, rotting filth, buzzing pests) or graphic cruelty, torture, executions, and frontline combat bloodshed?",
+   "criteria": {
+    "true": "Multiple passages in the first 15 minutes focus on foul waste/filth, irritating pests, brutal physical punishments, executions, torture, or lethal battlefield violence.",
+    "false": "The first 15 minutes keep sensory and thematic imagery free from prolonged bodily disgust, buzzing-pest irritation, graphic torture, or violent frontline combat."
+   },
+   "needs": "opening"
+  },
+  "opening_fulfills_title_promise": {
+   "type": "noul",
+   "instructions": "Does the first 15 minutes faithfully address the historical era, place, or central premise promised by the title without switching to an unrelated topic, contradicting the title, or dismissing the title's premise as merely a clickbait hook?",
+   "criteria": {
+    "true": "The first 15 minutes stay true to the historical era, place, and core premise stated in the title (nuancing or refining the question while keeping the core mystery or subject intact is acceptable).",
+    "false": "The first 15 minutes narrate an unrelated era/subject, directly contradict a central claim in the title, repeatedly refuse to answer the premise, or explicitly tell the listener the title's mystery is just a hook and not actually true."
+   },
+   "needs": "opening"
+  },
+  "full_low_tension_nonviolent_ending": {
+   "type": "noul",
+   "instructions": "Across the opening and closing sections, does the script avoid sustained interpersonal cruelty, murder climaxes, battlefield atrocities, graphic executions, combat trauma, or modern partisan controversy, ending instead in a calm reflective register?",
+   "criteria": {
+    "true": "The opening premise and closing minutes remain calm, reflective, and low-tension, avoiding graphic violence, mass killings, executions, war atrocities, acute mortal terror, or modern political friction.",
+    "false": "The opening and/or closing sections dwell on interpersonal murder, executions, torture, battlefield carnage, combat trauma, tragic violent climaxes, or contemporary partisan debate."
+   },
+   "needs": "full"
+  }
+ }
+}
