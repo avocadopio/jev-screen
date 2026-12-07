@@ -1,4 +1,4 @@
-// Shared Jev (OpenRouter typesafe/jev-1.14) helpers for sleep-channel screening.
+// Shared Jev (OpenRouter typesafe/jev-1.14) helpers.
 import fs from 'node:fs'; import os from 'node:os';
 export const KEY = (process.env.OPENROUTER_API_KEY || '').trim();
 export const MODEL = 'typesafe/jev-1.14';

@@ -1,49 +1,63 @@
 # jev-screen
 
-A cheap pre-production check for **English "history for sleep" YouTube scripts and titles**.
+A cheap check for YouTube titles and scripts **before** you spend money on voice-over and visuals.
 
-Before you spend money on voice-over and visuals, run your title (and optionally your draft script) through this tool. It tells you how your topic compares with 280 real videos from 6 channels in this niche, and flags writing habits that often hurt sleep narration.
+Point it at the competitor channels in your niche. It downloads their recent videos and subtitles, works out which videos did better or worse than usual for each channel, and scores them. Then it compares your own title ideas and draft scripts against that reference set.
 
 ## What it does
 
-1. **Topic / title score.** Asks four yes/no questions about your title (for example "Does it cover a whole civilization or era?" or "Is it about one single object or food?"). These four were the only title features that tracked views in our reference set. You get a percentile against the 280 reference videos and the 3 most similar reference titles.
-2. **Script rule checks.** Checks the opening and the ending of your draft: concrete scene in the first 90 seconds, no list-style structure, no graphic violence early on, a calm ending, and so on. It reports where your draft sits against the reference videos.
-3. **Local checks (free, no API).** Word count band, sentence length falling toward the end (to help the listener drift off), and required title disclosures.
+1. **Builds a reference set from channel URLs** (`build-reference.mjs`).
+   - Lists the newest uploads of each channel and downloads English subtitles with yt-dlp.
+   - Adjusts views for channel size and upload date: each video is compared with the 8 videos of the same channel closest in date. Videos are then sorted into top 25%, middle and bottom 25% per channel.
+   - Asks the Jev model a set of yes/no questions about each title, opening and ending.
+   - Saves only public titles, channel names, view tier and scores. Subtitle text stays in a local cache and is never written to the output.
+2. **Scores your titles.** Gives a percentile against the reference set and the 3 most similar reference titles.
+3. **Checks your script.** Compares your opening and ending against the reference videos (for example: a concrete scene early, no list-style structure, a calm ending).
+4. **Free local checks.** Optional word-count range and sentence length trend. No API calls.
 
-Everything is **advisory**. A low score is a warning to look again, not an automatic rejection. The signal is weak (rank correlation about 0.2, AUC about 0.6), so use it together with your own judgment.
+Results are **warnings, not verdicts**. Use them with your own judgment.
 
 ## How it works
 
-Questions are answered by the Jev decision model (`typesafe/jev-1.14`) through the OpenRouter decisions API. Jev returns only probabilities. It does not rewrite anything. Reference scores live in `data/reference.json` (public titles, channel names and scores only, no transcripts).
+Questions live in `core.json` and are answered by the Jev decision model (`typesafe/jev-1.14`) through the OpenRouter decisions API. Jev returns probabilities only and does not rewrite anything. Edit `core.json` to ask questions that fit your niche. The bundled `data/reference.json` is a sample set (280 videos, 6 channels, December 2026).
 
-Cost: about $0.0001 per title and $0.0005 per script.
+Cost: about $0.0005 per reference video when building, $0.0001 per title and $0.0005 per script when screening.
 
 ## Usage
 
-Requires Node 20+ and an OpenRouter key.
+Requires Node 20+, [yt-dlp](https://github.com/yt-dlp/yt-dlp) and an OpenRouter key.
 
 ```bash
 export OPENROUTER_API_KEY=sk-or-...
 
-# Compare title ideas
-node screen-script.mjs --titles-only --alt "How the Inca Ran an Empire Without Money" --alt "The History of Bread"
+# 1. Build a reference set from competitor channels
+node build-reference.mjs \
+  --channel https://www.youtube.com/@ChannelA \
+  --channel https://www.youtube.com/@ChannelB \
+  --per-channel 50 --min-age-days 30 \
+  --format "short description of the video format"
 
-# Script + title
+# 2. Compare title ideas
+node screen-script.mjs --titles-only --alt "Title idea A" --alt "Title idea B"
+
+# 3. Script + title
 node screen-script.mjs draft.md --title "Your Title"
 
 # Free local checks only
-node screen-script.mjs --check-local draft.md --title "Your Title"
+node screen-script.mjs --check-local draft.md --min-words 4500 --max-words 5200
 
 # Tests
 node --test
 ```
 
+Options: `--reference <file>` uses another reference set, `--questions <file>` uses another question set, `--min-minutes <n>` skips short videos when building.
+
 Output labels are in Korean (`소재_백분위` = topic percentile, `판정` = verdict, `위반의심` = possible rule miss).
 
 ## Limits
 
-- Built from 6 channels and 280 videos as of December 2026. Niche trends change.
-- Script rule checks showed no proven link to views. Treat them as style conventions.
+- The signal is weak. In the sample set the title score had a rank correlation of about 0.2 with adjusted views.
+- Videos need English subtitles (manual or automatic). Videos younger than `--min-age-days` are skipped because their views are not settled.
 
 ## License
 
